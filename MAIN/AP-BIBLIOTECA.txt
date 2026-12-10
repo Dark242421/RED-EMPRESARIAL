@@ -1,0 +1,22 @@
+AP-BIBLIOTECA | Configuración en Packet Tracer
+==============================================
+
+  Modelo               AP ligero 3702i
+  Nombre               AP-BIBLIOTECA
+  Conexión             GigabitEthernet0 del AP a FastEthernet0/2 de SW4
+  VLAN cableada        6, nativa en el puerto del switch
+  Dirección del AP    DHCP de R3-DHCP (red 5.36.72.0/23)
+  Controlador         5.36.72.2
+  Grupo en el WLC     BIBLIOTECA
+  SSID                Corporativos y Biblioteca
+
+1. Conecta y enciende el AP. En Config establece el nombre AP-BIBLIOTECA y
+   habilita DHCP en su interfaz Ethernet. Comprueba que obtiene una dirección
+   de la red Wi-Fi con puerta de enlace 5.36.72.1.
+2. En la misma VLAN el AP puede descubrir el WLC. Si el simulador ofrece el
+   campo de dirección del controlador, indica 5.36.72.2 cuando haga falta.
+3. En el WLC, verifica el registro del AP y asígnalo al grupo BIBLIOTECA con
+   las WLAN Corporativos y Biblioteca. Espera a que el AP vuelva a registrarse.
+4. Confirma en el WLC que el AP pertenece a ese grupo. Desde un cliente del
+   laboratorio, conéctate a Biblioteca con la clave del enunciado y comprueba
+   la concesión DHCP y el ping a 5.36.72.1.

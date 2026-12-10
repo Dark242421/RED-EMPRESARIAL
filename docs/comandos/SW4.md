@@ -6,7 +6,7 @@ Switch de acceso Wi-Fi con gestión por la VLAN 5 de TI.
 
 Las filas siguen el orden del TXT. El número de línea lleva al comando correspondiente en el archivo.
 
-Fa0/2–3 usan VLAN nativa 6 y Gi0/1 usa VLAN nativa 7. La confianza ARP de Gi0/2 y la confianza DHCP son ajustes independientes.
+Fa0/2–3 conectan los AP y usan VLAN nativa 6. Gi0/1 usa VLAN nativa 7 hacia SMC1. El enlace dedicado al WLC en Gi0/2 permanece como acceso en VLAN 6 y acepta las MAC de los clientes inalámbricos y el DHCP del controlador.
 
 ## Acceso e identificación
 
@@ -82,43 +82,42 @@ Fa0/2–3 usan VLAN nativa 6 y Gi0/1 usa VLAN nativa 7. La confianza ARP de Gi0/
 | [33](../../MAIN/SW4.txt#L33) | `interface GigabitEthernet0/2` | Abre el modo de configuración del puerto físico `GigabitEthernet0/2`. Los comandos siguientes actúan sobre ese puerto hasta salir del submodo. |
 | [34](../../MAIN/SW4.txt#L34) | `switchport mode access` | Fija el puerto en modo de acceso de capa 2 para conectar equipos a una sola VLAN de datos. |
 | [35](../../MAIN/SW4.txt#L35) | `switchport access vlan 6` | Asigna el puerto de acceso a la VLAN 6 (Wi-Fi). Las tramas de datos sin etiqueta que llegan por el puerto pertenecen a esta VLAN. |
-| [36](../../MAIN/SW4.txt#L36) | `switchport port-security` | Activa el control de direcciones MAC de origen en el puerto de acceso seleccionado. |
-| [37](../../MAIN/SW4.txt#L37) | `switchport port-security maximum 2` | Limita a 2 el número de direcciones MAC seguras que se admiten en cada puerto seleccionado. |
-| [38](../../MAIN/SW4.txt#L38) | `switchport port-security violation shutdown` | Pone el puerto en estado `err-disabled` cuando se produce una infracción de seguridad, como la llegada de una MAC nueva después de alcanzar el límite. |
-| [39](../../MAIN/SW4.txt#L39) | `spanning-tree portfast` | Permite que un puerto de borde pase rápidamente al estado de reenvío al levantarse el enlace. Spanning Tree sigue funcionando en el puerto. |
-| [40](../../MAIN/SW4.txt#L40) | `spanning-tree bpduguard enable` | Hace que el puerto pase a `err-disabled` al recibir una BPDU. Se aplica al puerto seleccionado, incluidos los troncales de borde indicados en SW4. |
-| [41](../../MAIN/SW4.txt#L41) | `ip arp inspection trust` | Exime a los paquetes ARP entrantes en esta interfaz de la validación dinámica de ARP. La confianza se configura por separado de DHCP snooping. |
-| [42](../../MAIN/SW4.txt#L42) | `exit` | Cierra el bloque `GigabitEthernet0/2` y vuelve al modo de configuración global. |
+| [36](../../MAIN/SW4.txt#L36) | `no switchport port-security` | Desactiva Port Security en el puerto dedicado al WLC para que pueda transportar las MAC de más de dos clientes inalámbricos con conmutación central. |
+| [37](../../MAIN/SW4.txt#L37) | `spanning-tree portfast` | Permite que un puerto de borde pase rápidamente al estado de reenvío al levantarse el enlace. Spanning Tree sigue funcionando en el puerto. |
+| [38](../../MAIN/SW4.txt#L38) | `spanning-tree bpduguard enable` | Hace que el puerto pase a `err-disabled` al recibir una BPDU. Se aplica al puerto seleccionado, incluidos los troncales de borde indicados en SW4. |
+| [39](../../MAIN/SW4.txt#L39) | `ip dhcp snooping trust` | Acepta mensajes DHCP de servidor por la interfaz seleccionada. Se aplica a un enlace por donde pueden llegar respuestas legítimas. |
+| [40](../../MAIN/SW4.txt#L40) | `ip arp inspection trust` | Exime a los paquetes ARP entrantes en esta interfaz de la validación dinámica de ARP. La confianza se configura por separado de DHCP snooping. |
+| [41](../../MAIN/SW4.txt#L41) | `exit` | Cierra el bloque `GigabitEthernet0/2` y vuelve al modo de configuración global. |
 
 ## Vlan5
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [43](../../MAIN/SW4.txt#L43) | `interface Vlan5` | Abre la interfaz virtual (SVI) de la VLAN 5 (TI). Puede funcionar como puerta de enlace o como interfaz de gestión según el equipo. |
-| [44](../../MAIN/SW4.txt#L44) | `ip address 5.36.75.94 255.255.255.224` | Asigna `5.36.75.94/27` como IP de gestión de SW4 en la VLAN 5. La máscara `255.255.255.224` define la parte de red y de host. |
-| [45](../../MAIN/SW4.txt#L45) | `no shutdown` | Habilita administrativamente la interfaz. El estado operativo también depende del enlace y, en una SVI, del estado de su VLAN. |
-| [46](../../MAIN/SW4.txt#L46) | `exit` | Cierra el bloque `Vlan5` y vuelve al modo de configuración global. |
+| [42](../../MAIN/SW4.txt#L42) | `interface Vlan5` | Abre la interfaz virtual (SVI) de la VLAN 5 (TI). Puede funcionar como puerta de enlace o como interfaz de gestión según el equipo. |
+| [43](../../MAIN/SW4.txt#L43) | `ip address 5.36.75.94 255.255.255.224` | Asigna `5.36.75.94/27` como IP de gestión de SW4 en la VLAN 5. La máscara `255.255.255.224` define la parte de red y de host. |
+| [44](../../MAIN/SW4.txt#L44) | `no shutdown` | Habilita administrativamente la interfaz. El estado operativo también depende del enlace y, en una SVI, del estado de su VLAN. |
+| [45](../../MAIN/SW4.txt#L45) | `exit` | Cierra el bloque `Vlan5` y vuelve al modo de configuración global. |
 
 ## Puerta de enlace de gestión
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [47](../../MAIN/SW4.txt#L47) | `ip default-gateway 5.36.75.65` | Establece `5.36.75.65` como puerta de enlace para el tráfico de gestión del switch de capa 2 hacia otras redes. |
+| [46](../../MAIN/SW4.txt#L46) | `ip default-gateway 5.36.75.65` | Establece `5.36.75.65` como puerta de enlace para el tráfico de gestión del switch de capa 2 hacia otras redes. |
 
 ## Puertos FastEthernet0/1 , FastEthernet0/4 - 24
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [48](../../MAIN/SW4.txt#L48) | `interface range FastEthernet0/1 , FastEthernet0/4 - 24` | Selecciona `FastEthernet0/1 , FastEthernet0/4 - 24` para aplicar los comandos del bloque a todos esos puertos. Las comas separan selecciones y los guiones indican rangos. |
-| [49](../../MAIN/SW4.txt#L49) | `shutdown` | Deshabilita administrativamente el puerto o rango seleccionado para que los puertos sin uso queden fuera de servicio. |
-| [50](../../MAIN/SW4.txt#L50) | `exit` | Cierra el bloque `FastEthernet0/1 , FastEthernet0/4 - 24` y vuelve al modo de configuración global. |
+| [47](../../MAIN/SW4.txt#L47) | `interface range FastEthernet0/1 , FastEthernet0/4 - 24` | Selecciona `FastEthernet0/1 , FastEthernet0/4 - 24` para aplicar los comandos del bloque a todos esos puertos. Las comas separan selecciones y los guiones indican rangos. |
+| [48](../../MAIN/SW4.txt#L48) | `shutdown` | Deshabilita administrativamente el puerto o rango seleccionado para que los puertos sin uso queden fuera de servicio. |
+| [49](../../MAIN/SW4.txt#L49) | `exit` | Cierra el bloque `FastEthernet0/1 , FastEthernet0/4 - 24` y vuelve al modo de configuración global. |
 
 ## Guardado
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [51](../../MAIN/SW4.txt#L51) | `end` | Regresa directamente a EXEC privilegiado, incluso si hay un submodo de configuración abierto. |
-| [52](../../MAIN/SW4.txt#L52) | `write memory` | Copia la configuración en ejecución al almacenamiento de inicio para conservarla después del reinicio. |
+| [50](../../MAIN/SW4.txt#L50) | `end` | Regresa directamente a EXEC privilegiado, incluso si hay un submodo de configuración abierto. |
+| [51](../../MAIN/SW4.txt#L51) | `write memory` | Copia la configuración en ejecución al almacenamiento de inicio para conservarla después del reinicio. |
 
 ## Documentación de Cisco
 

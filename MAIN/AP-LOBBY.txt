@@ -1,0 +1,22 @@
+AP-LOBBY | Configuración en Packet Tracer
+=========================================
+
+  Modelo               AP ligero 3702i
+  Nombre               AP-LOBBY
+  Conexión             GigabitEthernet0 del AP a FastEthernet0/3 de SW4
+  VLAN cableada        6, nativa en el puerto del switch
+  Dirección del AP    DHCP de R3-DHCP (red 5.36.72.0/23)
+  Controlador         5.36.72.2
+  Grupo en el WLC     LOBBY
+  SSID                Corporativos y Campus
+
+1. Conecta y enciende el AP. En Config establece el nombre AP-LOBBY y habilita
+   DHCP en su interfaz Ethernet. Comprueba que obtiene una dirección de la
+   red Wi-Fi con puerta de enlace 5.36.72.1.
+2. En la misma VLAN el AP puede descubrir el WLC. Si el simulador ofrece el
+   campo de dirección del controlador, indica 5.36.72.2 cuando haga falta.
+3. En el WLC, verifica el registro del AP y asígnalo al grupo LOBBY con las
+   WLAN Corporativos y Campus. Espera a que el AP vuelva a registrarse.
+4. Confirma en el WLC que el AP pertenece a ese grupo. Desde un cliente del
+   laboratorio, conéctate a Campus con la clave del enunciado y comprueba la
+   concesión DHCP y el ping a 5.36.72.1.

@@ -6,7 +6,7 @@ Switch de acceso de las VLAN internas conectado a SMC1 por Port-channel2.
 
 Las filas siguen el orden del TXT. El número de línea lleva al comando correspondiente en el archivo.
 
-La SVI de gestión usa la VLAN 5. Los cinco rangos de acceso tienen las mismas políticas de MAC y Spanning Tree, con una VLAN diferente por rango.
+La confianza para DHCP y ARP se limita a `Port-channel2` hacia SMC1. DHCP snooping protege las VLAN 2 a 6 y DAI valida ARP en las VLAN 3 a 6. La VLAN 2 tiene servidores con direcciones estáticas y requeriría sus asociaciones IP–MAC reales antes de habilitar DAI allí.
 
 ## Acceso e identificación
 
@@ -156,39 +156,52 @@ La SVI de gestión usa la VLAN 5. Los cinco rangos de acceso tienen las mismas p
 | [77](../../MAIN/SW3.txt#L77) | `switchport trunk native vlan 7` | Usa la VLAN 7 como nativa de la troncal. Con el comportamiento 802.1Q estándar, las tramas sin etiqueta de este enlace se asignan a esa VLAN. |
 | [78](../../MAIN/SW3.txt#L78) | `switchport trunk allowed vlan 2-7` | Fija la lista de VLAN transportadas por la troncal en `2-7`. La lista debe corresponder con la configuración del otro extremo. |
 | [79](../../MAIN/SW3.txt#L79) | `switchport nonegotiate` | Desactiva las tramas de negociación DTP. El modo se fija localmente y LACP conserva su propia negociación si se usa un EtherChannel. |
-| [80](../../MAIN/SW3.txt#L80) | `exit` | Cierra el bloque `Port-channel2` y vuelve al modo de configuración global. |
+| [80](../../MAIN/SW3.txt#L80) | `ip dhcp snooping trust` | Acepta mensajes DHCP de servidor por la interfaz seleccionada. Se aplica a un enlace por donde pueden llegar respuestas legítimas. |
+| [81](../../MAIN/SW3.txt#L81) | `ip arp inspection trust` | Exime a los paquetes ARP entrantes en esta interfaz de la validación dinámica de ARP. La confianza se configura por separado de DHCP snooping. |
+| [82](../../MAIN/SW3.txt#L82) | `exit` | Cierra el bloque `Port-channel2` y vuelve al modo de configuración global. |
+
+## Ajustes globales del switch
+
+| Línea | Comando IOS | Qué hace |
+| ---: | --- | --- |
+| [83](../../MAIN/SW3.txt#L83) | `ip dhcp snooping` | Habilita DHCP snooping de forma global. En las VLAN indicadas por separado, filtra mensajes de servidor recibidos por puertos no confiables y registra asociaciones de clientes. |
+| [84](../../MAIN/SW3.txt#L84) | `ip dhcp snooping vlan 2-6` | Aplica DHCP snooping a las VLAN `2-6`. Cada coma separa VLAN y cada guion expresa un rango inclusivo. |
+| [85](../../MAIN/SW3.txt#L85) | `no ip dhcp snooping information option` | Deshabilita la inserción de Option 82 por DHCP snooping. El filtrado y el registro de asociaciones DHCP siguen activos en las VLAN habilitadas. |
+| [86](../../MAIN/SW3.txt#L86) | `ip arp inspection vlan 3-6` | Activa DAI para las VLAN `3-6`. En puertos no confiables verifica los mensajes ARP contra asociaciones válidas de IP y MAC, normalmente aprendidas por DHCP snooping. |
 
 ## Vlan5
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [81](../../MAIN/SW3.txt#L81) | `interface Vlan5` | Abre la interfaz virtual (SVI) de la VLAN 5 (TI). Puede funcionar como puerta de enlace o como interfaz de gestión según el equipo. |
-| [82](../../MAIN/SW3.txt#L82) | `ip address 5.36.75.93 255.255.255.224` | Asigna `5.36.75.93/27` como IP de gestión de SW3 en la VLAN 5. La máscara `255.255.255.224` define la parte de red y de host. |
-| [83](../../MAIN/SW3.txt#L83) | `no shutdown` | Habilita administrativamente la interfaz. El estado operativo también depende del enlace y, en una SVI, del estado de su VLAN. |
-| [84](../../MAIN/SW3.txt#L84) | `exit` | Cierra el bloque `Vlan5` y vuelve al modo de configuración global. |
+| [87](../../MAIN/SW3.txt#L87) | `interface Vlan5` | Abre la interfaz virtual (SVI) de la VLAN 5 (TI). Puede funcionar como puerta de enlace o como interfaz de gestión según el equipo. |
+| [88](../../MAIN/SW3.txt#L88) | `ip address 5.36.75.93 255.255.255.224` | Asigna `5.36.75.93/27` como IP de gestión de SW3 en la VLAN 5. La máscara `255.255.255.224` define la parte de red y de host. |
+| [89](../../MAIN/SW3.txt#L89) | `no shutdown` | Habilita administrativamente la interfaz. El estado operativo también depende del enlace y, en una SVI, del estado de su VLAN. |
+| [90](../../MAIN/SW3.txt#L90) | `exit` | Cierra el bloque `Vlan5` y vuelve al modo de configuración global. |
 
 ## Puerta de enlace de gestión
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [85](../../MAIN/SW3.txt#L85) | `ip default-gateway 5.36.75.65` | Establece `5.36.75.65` como puerta de enlace para el tráfico de gestión del switch de capa 2 hacia otras redes. |
+| [91](../../MAIN/SW3.txt#L91) | `ip default-gateway 5.36.75.65` | Establece `5.36.75.65` como puerta de enlace para el tráfico de gestión del switch de capa 2 hacia otras redes. |
 
 ## Puertos FastEthernet0/19 - 24
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [86](../../MAIN/SW3.txt#L86) | `interface range FastEthernet0/19 - 24` | Selecciona `FastEthernet0/19 - 24` para aplicar los comandos del bloque a todos esos puertos. Las comas separan selecciones y los guiones indican rangos. |
-| [87](../../MAIN/SW3.txt#L87) | `shutdown` | Deshabilita administrativamente el puerto o rango seleccionado para que los puertos sin uso queden fuera de servicio. |
-| [88](../../MAIN/SW3.txt#L88) | `exit` | Cierra el bloque `FastEthernet0/19 - 24` y vuelve al modo de configuración global. |
+| [92](../../MAIN/SW3.txt#L92) | `interface range FastEthernet0/19 - 24` | Selecciona `FastEthernet0/19 - 24` para aplicar los comandos del bloque a todos esos puertos. Las comas separan selecciones y los guiones indican rangos. |
+| [93](../../MAIN/SW3.txt#L93) | `shutdown` | Deshabilita administrativamente el puerto o rango seleccionado para que los puertos sin uso queden fuera de servicio. |
+| [94](../../MAIN/SW3.txt#L94) | `exit` | Cierra el bloque `FastEthernet0/19 - 24` y vuelve al modo de configuración global. |
 
 ## Guardado
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [89](../../MAIN/SW3.txt#L89) | `end` | Regresa directamente a EXEC privilegiado, incluso si hay un submodo de configuración abierto. |
-| [90](../../MAIN/SW3.txt#L90) | `write memory` | Copia la configuración en ejecución al almacenamiento de inicio para conservarla después del reinicio. |
+| [95](../../MAIN/SW3.txt#L95) | `end` | Regresa directamente a EXEC privilegiado, incluso si hay un submodo de configuración abierto. |
+| [96](../../MAIN/SW3.txt#L96) | `write memory` | Copia la configuración en ejecución al almacenamiento de inicio para conservarla después del reinicio. |
 
 ## Documentación de Cisco
 
 - [Cisco · Configuración de EtherChannel y LACP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html)
+- [Cisco · DHCP snooping en Catalyst](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html)
+- [Cisco · Inspección dinámica de ARP](https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html)
 - [Cisco · PortFast y BPDU Guard](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstpopt.html)

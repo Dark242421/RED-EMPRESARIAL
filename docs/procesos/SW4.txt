@@ -11,12 +11,14 @@ Aplicación
 1. Configura el nombre y el banner. Crea las VLAN 5, 6 y 7. Activa DHCP snooping y DAI en VLAN 5
    y 6, con inserción de Option 82 deshabilitada.
 
-2. Configura Fa0/2 y Fa0/3 como troncales que transportan únicamente la VLAN 6 y usan esa VLAN
-   como nativa. Habilita BPDU Guard en esos dos puertos.
+2. Configura Fa0/2 y Fa0/3 hacia AP-BIBLIOTECA y AP-LOBBY, respectivamente. Los dos troncales
+   transportan únicamente la VLAN 6 y la usan como nativa. Habilita BPDU Guard y conserva esos
+   puertos sin confianza DHCP ni ARP.
 
-3. Configura Gi0/1 como troncal aguas arriba. Permite las VLAN 5 a 7, usa la VLAN 7 como nativa
-   y habilita la confianza DHCP y ARP. Configura Gi0/2 como acceso a la VLAN 6 con el límite de
-   dos MAC, PortFast, BPDU Guard y confianza ARP.
+3. Configura Gi0/1 como troncal hacia SMC1 con VLAN 7 nativa, VLAN 5 a 7 permitidas y confianza
+   DHCP y ARP. En Gi0/2, dedicado al WLC, usa acceso en VLAN 6, PortFast, BPDU Guard y confianza
+   DHCP y ARP. Desactiva Port Security en el enlace al controlador para que una tercera MAC de
+   cliente no lo apague.
 
 4. Asigna 5.36.75.94/27 a Vlan5 y usa 5.36.75.65 como puerta de enlace de gestión. Apaga Fa0/1 y
    Fa0/4–24 tras revisar el cableado y guarda.
@@ -24,7 +26,11 @@ Aplicación
 Comprobación en el laboratorio
 
 - show interfaces trunk — Comprueba VLAN nativa 6 en Fa0/2–3 y VLAN nativa 7 en Gi0/1.
-- show ip dhcp snooping y show ip arp inspection — Comprueba los puertos de confianza. Gi0/2
-  tiene confianza ARP y conserva el estado de DHCP snooping predeterminado (no confiable).
-- show port-security interface GigabitEthernet0/2 — Revisa el límite de dos MAC.
+- show ip dhcp snooping y show ip arp inspection interfaces — Comprueba la confianza de Gi0/1 y
+  Gi0/2 y el estado no confiable de Fa0/2 y Fa0/3.
+- show mac address-table interface GigabitEthernet0/2 — Revisa el aprendizaje de MAC en el
+  enlace dedicado al WLC al conectar clientes.
+- show interfaces status — Si Gi0/2 sigue en err-disabled por una infracción anterior de Port
+  Security, confirma que el cable va solo al WLC y recupera el puerto con shutdown seguido de no
+  shutdown.
 - ping 5.36.75.65 — Comprueba la conectividad de gestión hacia SMC1.

@@ -18,13 +18,24 @@ Abre el **procedimiento** para seguir el orden de configuración y las comprobac
 | **SW3** | Acceso de servidores, empleados, finanzas, TI y Wi-Fi | [TXT](MAIN/SW3.txt) | [Pasos](docs/procesos/SW3.txt) | [Comandos](docs/comandos/SW3.md) |
 | **SW4** | Acceso Wi-Fi y administración por la VLAN de TI | [TXT](MAIN/SW4.txt) | [Pasos](docs/procesos/SW4.txt) | [Comandos](docs/comandos/SW4.md) |
 
+### WLC y puntos de acceso
+
+| Equipo | Función | Parámetros y pasos |
+| --- | --- | --- |
+| **WLC 3504** | Administra los perfiles Corporativos, Biblioteca y Campus con WPA2-Personal | [WLC.txt](MAIN/WLC.txt) |
+| **AP-BIBLIOTECA** | Anuncia Corporativos y Biblioteca | [AP-BIBLIOTECA.txt](MAIN/AP-BIBLIOTECA.txt) |
+| **AP-LOBBY** | Anuncia Corporativos y Campus | [AP-LOBBY.txt](MAIN/AP-LOBBY.txt) |
+
+Consulta los campos de la interfaz, la asignación de WLAN y las pruebas de clientes en la [guía de red inalámbrica](docs/inalambrica.md).
+
 ## Topología lógica
 
 El diagrama muestra las relaciones entre segmentos deducidas de los TXT. Las etiquetas de los enlaces indican la función o la red de tránsito.
 
 ```mermaid
 flowchart TD
-    ISP[ISP] ---|Enlace WAN| R3[R3-DHCP]
+    INTERNET[Servidor externo simulado] ---|8.8.8.0/24| ISP[ISP]
+    ISP ---|5.36.200.224/29| R3[R3-DHCP]
     R3 ---|5.36.75.100/30| R1[R1]
     R3 ---|5.36.75.104/30| R2[R2]
     R3 ---|5.36.75.96/30| SMC1[SMC1]
@@ -32,18 +43,23 @@ flowchart TD
     R2 ---|HSRP| ACADEMICO
     SMC1 ---|LACP · Po2| SW3[SW3]
     SMC1 ---|Troncal · VLAN 5–7| SW4[SW4]
+    SW4 ---|VLAN 6| WLC[WLC 3504]
+    SW4 ---|VLAN 6| APB[AP-BIBLIOTECA]
+    SW4 ---|VLAN 6| APL[AP-LOBBY]
     classDef routing fill:#164e63,stroke:#22d3ee,color:#fff;
     classDef access fill:#312e81,stroke:#a5b4fc,color:#fff;
     class ISP,R3,R1,R2,SMC1 routing;
-    class ACADEMICO,SW3,SW4 access;
+    class ACADEMICO,SW3,SW4,WLC,APB,APL,INTERNET access;
 ```
 
 ### Enlace con el ISP
 
-| Equipo que configura la ruta | Siguiente salto | Uso |
-| --- | --- | --- |
-| ISP | `5.36.200.225` (lado de R3-DHCP) | Rutas de retorno a `5.36.64.0/21` y `5.36.72.0/22` |
-| R3-DHCP | `5.36.200.226` (lado del ISP) | Ruta por defecto hacia el ISP |
+| Equipo | Interfaz WAN | Dirección | Siguiente salto |
+| --- | --- | --- | --- |
+| ISP | `GigabitEthernet0/0/0` | `5.36.200.226/29` | `5.36.200.225` para las rutas de retorno a `5.36.64.0/21` y `5.36.72.0/22` |
+| R3-DHCP | `GigabitEthernet0/3/0` | `5.36.200.225/29` | `5.36.200.226` para la ruta por defecto |
+
+En el laboratorio, el puerto `GigabitEthernet0/0` del ISP usa `8.8.8.1/24` y actúa como puerta de enlace del servidor externo simulado `8.8.8.8/24`.
 
 ### VLAN y direccionamiento
 
@@ -53,7 +69,7 @@ flowchart TD
 | 3 | Empleados | `5.36.74.0/25` | `5.36.74.1` (SMC1) | DHCP |
 | 4 | Finanzas | `5.36.75.0/27` | `5.36.75.1` (SMC1) | DHCP |
 | 5 | TI | `5.36.75.64/27` | `5.36.75.65` (SMC1) | DHCP y gestión estática de SW3/SW4 |
-| 6 | Wi-Fi | `5.36.72.0/23` | `5.36.72.1` (SMC1) | DHCP |
+| 6 | Wi-Fi | `5.36.72.0/23` | `5.36.72.1` (SMC1) | DHCP para AP y clientes. WLC estático en `5.36.72.2` |
 | 7 | Nativa de los enlaces entre SMC1, SW3 y SW4 | — | — | — |
 | 300 | Docentes y estudiantes | `5.36.64.0/21` | `5.36.64.1` (HSRP 30) | DHCP |
 | 500 | Académicos | `5.36.75.32/27` | `5.36.75.33` (HSRP 50) | DHCP |
@@ -64,4 +80,5 @@ flowchart TD
 1. Comprueba que el modelo del equipo y su cableado coinciden con las interfaces del TXT. Carga los pasos por bloques desde la consola IOS y revisa el resultado de cada bloque.
 2. Completa `CLAVE_LOCAL_ADMIN` y `CLAVE_LOCAL_20260536` en una copia local de [SMC1.txt](MAIN/SMC1.txt) con las claves que se usarán en el laboratorio.
 3. Revisa el estado de las interfaces, las VLAN y los enlaces antes de probar DHCP y el enrutamiento. Cada procedimiento incluye los comandos de comprobación y el resultado esperado.
-4. Comprueba el enlace WAN con `show ip interface brief` y el siguiente salto de cada equipo con `show ip route`. Las IP y las máscaras de las interfaces WAN se configuran en la topología del laboratorio.
+4. Comprueba el enlace WAN con `show ip interface brief` y `show ip route`. Desde un cliente interno, prueba el servidor externo simulado en `8.8.8.8`.
+5. Configura el WLC y sus AP según los TXT. Después de comprobar que ambos AP están registrados, prueba un cliente en cada uno de los tres perfiles WLAN.

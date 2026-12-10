@@ -77,7 +77,13 @@ switchport mode trunk
 switchport trunk native vlan 7
 switchport trunk allowed vlan 2-7
 switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
 exit
+ip dhcp snooping
+ip dhcp snooping vlan 2-6
+no ip dhcp snooping information option
+ip arp inspection vlan 3-6
 interface Vlan5
 ip address 5.36.75.93 255.255.255.224
 no shutdown

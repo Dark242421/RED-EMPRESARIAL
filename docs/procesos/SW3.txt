@@ -15,15 +15,24 @@ Aplicación
    acción shutdown, PortFast y BPDU Guard.
 
 3. Agrupa Gi0/1 y Gi0/2 en Port-channel2 mediante LACP activo. Configura los enlaces y el canal
-   como troncales de las VLAN 2 a 7, con VLAN 7 nativa.
+   como troncales de las VLAN 2 a 7, con VLAN 7 nativa. Aplica confianza DHCP y ARP a
+   Port-channel2 hacia SMC1.
 
-4. Asigna 5.36.75.93/27 a Vlan5 con puerta de enlace de gestión 5.36.75.65. Tras comprobar los
+4. Activa DHCP snooping para VLAN 2 a 6 sin insertar Option 82. Al aplicar el bloque en una red
+   con clientes activos, renueva sus concesiones y comprueba las asociaciones antes de activar
+   DAI en VLAN 3 a 6. La VLAN 2 tiene servidores con IP estática.
+
+5. Asigna 5.36.75.93/27 a Vlan5 con puerta de enlace de gestión 5.36.75.65. Tras comprobar los
    puertos en uso, apaga Fa0/19–24 y guarda.
 
 Comprobación en el laboratorio
 
 - show vlan brief — Contrasta los rangos de acceso con las VLAN de cada área.
 - show etherchannel summary y show interfaces trunk — Comprueba Po2 y la VLAN nativa 7.
+- show ip dhcp snooping binding — Confirma las asociaciones IP/MAC de clientes DHCP en sus
+  puertos locales.
+- show ip arp inspection interfaces y show ip arp inspection statistics — Comprueba la confianza
+  de Po2 y prueba tráfico de un cliente DHCP hacia su puerta de enlace.
 - show port-security interface FastEthernet0/1 — Revisa el límite de MAC y el modo de
   infracción.
 - ping 5.36.75.65 — Comprueba la conectividad de gestión hacia SMC1.

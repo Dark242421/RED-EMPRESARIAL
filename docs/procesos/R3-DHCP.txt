@@ -10,11 +10,11 @@ Aplicación
 
 1. Configura el nombre y el banner. Habilita los enlaces /30 a R1 (GigabitEthernet0/0/0,
    5.36.75.101), R2 (GigabitEthernet0/1/0, 5.36.75.105) y SMC1 (GigabitEthernet0/2/0,
-   5.36.75.97).
+   5.36.75.97). Habilita GigabitEthernet0/3/0 con 5.36.200.225/29 hacia el ISP.
 
 2. Excluye las IP de las puertas de enlace, de las interfaces HSRP y de la gestión de SW3 y SW4
-   según el TXT. En Wi-Fi se excluye también 5.36.72.2. Configura las exclusiones antes de
-   probar asignaciones.
+   según el TXT. En Wi-Fi se excluye también 5.36.72.2, reservada para la gestión del WLC.
+   Configura las exclusiones antes de probar asignaciones.
 
 3. Crea los pools Empleados, Finanzas, TI, WIFI, DOCENTES y Academicos. En cada pool indica la
    red, la puerta de enlace y el DNS 5.36.74.131. El relay de cada segmento indica al servidor
@@ -36,5 +36,6 @@ Comprobación en el laboratorio
   puerta de enlace y el DNS en el cliente.
 - show ip route static — Revisa los siguientes saltos hacia SMC1, el segmento académico y el
   ISP.
-- ping 5.36.200.226 — Comprueba la conectividad con el ISP. La interfaz de ese enlace se
-  configura fuera del TXT.
+- ping 5.36.200.226 — Comprueba la conectividad con el ISP desde el enlace WAN.
+- ping 8.8.8.8 — Desde un cliente interno, prueba la ruta completa hacia el servidor externo
+  simulado y de vuelta.

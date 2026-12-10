@@ -1,0 +1,40 @@
+WLC 3504 | Configuración en Packet Tracer
+=========================================
+
+Parámetros de gestión
+
+  Puerto del WLC        1 (GigabitEthernet1)
+  Puerto de SW4         GigabitEthernet0/2 (acceso, VLAN 6)
+  Interfaz              management
+  VLAN ID en el WLC     0 (tramas sin etiqueta)
+  IPv4 y máscara        5.36.72.2 / 255.255.254.0
+  Puerta de enlace      5.36.72.1
+  DHCP primario         5.36.75.97 (R3-DHCP)
+  Usuario               Admin
+  Contraseña            CLAVE_WLC_ENUNCIADO
+
+WLAN    Perfil / SSID    Interfaz     Seguridad
+1       Corporativos     management   WPA2-Personal (PSK), AES
+2       Biblioteca       management   WPA2-Personal (PSK), AES
+3       Campus           management   WPA2-Personal (PSK), AES
+
+Grupo         AP               WLAN permitidas
+BIBLIOTECA    AP-BIBLIOTECA     1 Corporativos, 2 Biblioteca
+LOBBY         AP-LOBBY          1 Corporativos, 3 Campus
+
+Procedimiento
+
+1. Conecta el puerto 1 del WLC al Gi0/2 de SW4. En Config > Management carga la IP,
+   la máscara y la puerta de enlace. Desde un equipo del simulador que alcance
+   esa IP, abre https://5.36.72.2 para completar el asistente o iniciar sesión.
+2. Crea la cuenta Admin con la clave del enunciado. Revisa Controller > Interfaces
+   > management. Confirma VLAN ID 0, puerto 1 y DHCP primario 5.36.75.97. Si está
+   disponible el ajuste DHCP Proxy, déjalo habilitado. R3-DHCP entrega las IP.
+3. En WLANs crea los tres perfiles de la tabla. En General selecciona management.
+   En Security > Layer 2 configura WPA2 con AES y PSK. Introduce en cada perfil
+   la clave Wi-Fi del enunciado y habilita la WLAN después de aplicar los cambios.
+4. Cuando ambos AP estén registrados, crea BIBLIOTECA y LOBBY en WLANs > Advanced
+   > AP Groups. En cada grupo agrega las WLAN indicadas con la interfaz management.
+   En la pestaña APs agrega el AP correspondiente y espera su reconexión.
+5. Guarda con Save Configuration. Comprueba los grupos y las concesiones DHCP con
+   las pruebas de docs/inalambrica.md.

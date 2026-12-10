@@ -33,11 +33,10 @@ exit
 interface GigabitEthernet0/2
 switchport mode access
 switchport access vlan 6
-switchport port-security
-switchport port-security maximum 2
-switchport port-security violation shutdown
+no switchport port-security
 spanning-tree portfast
 spanning-tree bpduguard enable
+ip dhcp snooping trust
 ip arp inspection trust
 exit
 interface Vlan5
