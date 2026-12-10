@@ -1,0 +1,52 @@
+enable
+configure terminal
+hostname SW4
+banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
+vlan 5
+name TI
+exit
+vlan 6
+name WIFI
+exit
+vlan 7
+name Nativa
+exit
+ip dhcp snooping
+ip dhcp snooping vlan 5-6
+no ip dhcp snooping information option
+ip arp inspection vlan 5-6
+interface range FastEthernet0/2 - 3
+switchport mode trunk
+switchport trunk native vlan 6
+switchport trunk allowed vlan 6
+switchport nonegotiate
+spanning-tree bpduguard enable
+exit
+interface GigabitEthernet0/1
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 5-7
+switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
+exit
+interface GigabitEthernet0/2
+switchport mode access
+switchport access vlan 6
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+spanning-tree portfast
+spanning-tree bpduguard enable
+ip arp inspection trust
+exit
+interface Vlan5
+ip address 5.36.75.94 255.255.255.224
+no shutdown
+exit
+ip default-gateway 5.36.75.65
+interface range FastEthernet0/1 , FastEthernet0/4 - 24
+shutdown
+exit
+end
+write memory

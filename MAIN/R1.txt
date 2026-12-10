@@ -1,0 +1,31 @@
+enable
+configure terminal
+hostname R1
+banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
+interface GigabitEthernet0/0/0
+ip address 5.36.75.102 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/0
+no shutdown
+exit
+interface GigabitEthernet0/0.300
+encapsulation dot1Q 300
+ip address 5.36.64.2 255.255.248.0
+ip helper-address 5.36.75.101
+standby 30 ip 5.36.64.1
+exit
+interface GigabitEthernet0/0.500
+encapsulation dot1Q 500
+ip address 5.36.75.34 255.255.255.224
+ip helper-address 5.36.75.101
+standby 50 ip 5.36.75.33
+exit
+interface GigabitEthernet0/0.999
+encapsulation dot1Q 999 native
+ip address 5.36.75.114 255.255.255.248
+standby 99 ip 5.36.75.113
+exit
+ip route 0.0.0.0 0.0.0.0 5.36.75.101
+end
+write memory

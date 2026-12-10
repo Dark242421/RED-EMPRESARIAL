@@ -1,0 +1,71 @@
+enable
+configure terminal
+hostname SW1
+banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
+vlan 300
+name Docentes/Estudiantes
+exit
+vlan 500
+name Academicos
+exit
+vlan 999
+name Admin/Nativa
+exit
+ip dhcp snooping
+ip dhcp snooping vlan 300,500,999
+no ip dhcp snooping information option
+ip arp inspection vlan 300,500,999
+interface range FastEthernet0/6 , FastEthernet0/20
+switchport mode access
+switchport access vlan 300
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+interface range FastEthernet0/9 , FastEthernet0/17
+switchport mode access
+switchport access vlan 500
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+interface GigabitEthernet0/1
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
+exit
+interface range FastEthernet0/23 - 24
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
+channel-group 1 mode active
+exit
+interface Port-channel1
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+switchport nonegotiate
+exit
+interface Vlan999
+ip address 5.36.75.116 255.255.255.248
+no shutdown
+exit
+ip default-gateway 5.36.75.113
+interface range FastEthernet0/1 - 5 , FastEthernet0/7 - 8 , FastEthernet0/10 - 16 , FastEthernet0/18 - 19 , FastEthernet0/21 - 22
+shutdown
+exit
+interface GigabitEthernet0/2
+shutdown
+exit
+end
+write memory

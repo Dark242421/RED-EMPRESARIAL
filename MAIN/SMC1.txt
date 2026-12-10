@@ -1,0 +1,97 @@
+enable
+configure terminal
+hostname SMC1
+banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
+vlan 2
+name Servidores
+exit
+vlan 3
+name Empleados
+exit
+vlan 4
+name Finanzas
+exit
+vlan 5
+name TI
+exit
+vlan 6
+name WIFI
+exit
+vlan 7
+name Nativa
+exit
+ip domain-name itla.local
+username Admin secret Cisco123
+username 20260536 secret Cisco123
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+exit
+ip routing
+ip dhcp snooping
+ip dhcp snooping vlan 2-6
+no ip dhcp snooping information option
+ip arp inspection vlan 3-6
+interface GigabitEthernet1/1/1
+no switchport
+ip address 5.36.75.98 255.255.255.252
+no shutdown
+exit
+interface range GigabitEthernet1/0/22 - 23
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 2-7
+switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
+channel-group 2 mode active
+exit
+interface Port-channel2
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 2-7
+switchport nonegotiate
+exit
+interface GigabitEthernet1/0/24
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 5-7
+switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
+exit
+interface Vlan2
+ip address 5.36.74.129 255.255.255.128
+no shutdown
+exit
+interface Vlan3
+ip address 5.36.74.1 255.255.255.128
+ip helper-address 5.36.75.97
+no shutdown
+exit
+interface Vlan4
+ip address 5.36.75.1 255.255.255.224
+ip helper-address 5.36.75.97
+no shutdown
+exit
+interface Vlan5
+ip address 5.36.75.65 255.255.255.224
+ip helper-address 5.36.75.97
+no shutdown
+exit
+interface Vlan6
+ip address 5.36.72.1 255.255.254.0
+ip helper-address 5.36.75.97
+no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 5.36.75.97
+interface range GigabitEthernet1/0/1 - 21
+shutdown
+exit
+interface range GigabitEthernet1/1/2 - 4
+shutdown
+exit
+end
+write memory

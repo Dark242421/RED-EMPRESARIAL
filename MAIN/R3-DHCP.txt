@@ -1,0 +1,67 @@
+enable
+configure terminal
+hostname R3-DHCP
+banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
+interface GigabitEthernet0/0/0
+ip address 5.36.75.101 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/1/0
+ip address 5.36.75.105 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/2/0
+ip address 5.36.75.97 255.255.255.252
+no shutdown
+exit
+ip dhcp excluded-address 5.36.74.1
+ip dhcp excluded-address 5.36.75.1
+ip dhcp excluded-address 5.36.75.65
+ip dhcp excluded-address 5.36.72.1 5.36.72.2
+ip dhcp excluded-address 5.36.64.1 5.36.64.3
+ip dhcp excluded-address 5.36.75.33 5.36.75.35
+ip dhcp excluded-address 5.36.75.93 5.36.75.94
+ip dhcp pool Empleados
+network 5.36.74.0 255.255.255.128
+default-router 5.36.74.1
+dns-server 5.36.74.131
+exit
+ip dhcp pool Finanzas
+network 5.36.75.0 255.255.255.224
+default-router 5.36.75.1
+dns-server 5.36.74.131
+exit
+ip dhcp pool TI
+network 5.36.75.64 255.255.255.224
+default-router 5.36.75.65
+dns-server 5.36.74.131
+exit
+ip dhcp pool WIFI
+network 5.36.72.0 255.255.254.0
+default-router 5.36.72.1
+dns-server 5.36.74.131
+exit
+ip dhcp pool DOCENTES
+network 5.36.64.0 255.255.248.0
+default-router 5.36.64.1
+dns-server 5.36.74.131
+exit
+ip dhcp pool Academicos
+network 5.36.75.32 255.255.255.224
+default-router 5.36.75.33
+dns-server 5.36.74.131
+exit
+ip route 5.36.74.128 255.255.255.128 5.36.75.98
+ip route 5.36.74.0 255.255.255.128 5.36.75.98
+ip route 5.36.75.0 255.255.255.224 5.36.75.98
+ip route 5.36.75.64 255.255.255.224 5.36.75.98
+ip route 5.36.72.0 255.255.254.0 5.36.75.98
+ip route 5.36.64.0 255.255.248.0 5.36.75.106
+ip route 5.36.64.0 255.255.248.0 5.36.75.102
+ip route 5.36.75.32 255.255.255.224 5.36.75.106
+ip route 5.36.75.32 255.255.255.224 5.36.75.102
+ip route 5.36.75.112 255.255.255.248 5.36.75.106
+ip route 5.36.75.112 255.255.255.248 5.36.75.102
+ip route 0.0.0.0 0.0.0.0 209.165.200.226
+end
+write memory
