@@ -6,7 +6,7 @@ Router de borde con las rutas de retorno hacia la red empresarial.
 
 Las filas siguen el orden del TXT. El número de línea lleva al comando correspondiente en el archivo.
 
-Antes de cargar las rutas, comprueba que `209.165.200.225` es alcanzable desde el ISP. Este archivo contiene el banner y el enrutamiento de retorno.
+Antes de cargar las rutas, comprueba que el ISP puede alcanzar `5.36.200.225`, el siguiente salto hacia R3-DHCP. Este archivo contiene el banner y el enrutamiento de retorno.
 
 ## Acceso e identificación
 
@@ -20,8 +20,8 @@ Antes de cargar las rutas, comprueba que `209.165.200.225` es alcanzable desde e
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [4](../../MAIN/ISP.txt#L4) | `ip route 5.36.64.0 255.255.248.0 209.165.200.225` | Configura la ruta estática de retorno para `5.36.64.0/21` (5.36.64.0–5.36.71.255) vía `209.165.200.225`, hacia el lado empresarial del enlace. |
-| [5](../../MAIN/ISP.txt#L5) | `ip route 5.36.72.0 255.255.252.0 209.165.200.225` | Configura la ruta estática de retorno para `5.36.72.0/22` (5.36.72.0–5.36.75.255) vía `209.165.200.225`, hacia el lado empresarial del enlace. |
+| [4](../../MAIN/ISP.txt#L4) | `ip route 5.36.64.0 255.255.248.0 5.36.200.225` | Configura la ruta estática de retorno para `5.36.64.0/21` (5.36.64.0–5.36.71.255) vía `5.36.200.225` (R3-DHCP en el enlace WAN). |
+| [5](../../MAIN/ISP.txt#L5) | `ip route 5.36.72.0 255.255.252.0 5.36.200.225` | Configura la ruta estática de retorno para `5.36.72.0/22` (5.36.72.0–5.36.75.255) vía `5.36.200.225` (R3-DHCP en el enlace WAN). |
 
 ## Guardado
 

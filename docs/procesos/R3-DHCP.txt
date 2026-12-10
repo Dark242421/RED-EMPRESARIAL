@@ -22,7 +22,7 @@ Aplicación
 
 4. Configura las cinco rutas a redes internas vía SMC1 en 5.36.75.98. Las tres redes académicas
    tienen dos rutas estáticas de igual distancia administrativa, por R1 (5.36.75.102) y por R2
-   (5.36.75.106). Agrega la ruta por defecto vía 209.165.200.226 cuando el enlace al ISP permita
+   (5.36.75.106). Agrega la ruta por defecto vía 5.36.200.226 cuando el enlace al ISP permita
    alcanzar ese siguiente salto.
 
 5. Sal de la configuración global y guarda. Prueba DHCP desde un cliente de cada red y comprueba
@@ -36,5 +36,5 @@ Comprobación en el laboratorio
   puerta de enlace y el DNS en el cliente.
 - show ip route static — Revisa los siguientes saltos hacia SMC1, el segmento académico y el
   ISP.
-- ping 209.165.200.226 — Comprueba la conectividad con el ISP. La interfaz de ese enlace se
+- ping 5.36.200.226 — Comprueba la conectividad con el ISP. La interfaz de ese enlace se
   configura fuera del TXT.

@@ -1,7 +1,7 @@
 enable
 configure terminal
 banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
-ip route 5.36.64.0 255.255.248.0 209.165.200.225
-ip route 5.36.72.0 255.255.252.0 209.165.200.225
+ip route 5.36.64.0 255.255.248.0 5.36.200.225
+ip route 5.36.72.0 255.255.252.0 5.36.200.225
 end
 write memory

@@ -9,18 +9,19 @@ Comandos explicados  docs/comandos/ISP.md
 Aplicación
 
 1. Confirma que el enlace con R3-DHCP está activo y que el ISP puede resolver el siguiente salto
-   209.165.200.225. Las direcciones de interfaz del enlace se configuran fuera de este TXT.
+   5.36.200.225 del lado de R3-DHCP. Las direcciones de interfaz del enlace se configuran fuera
+   de este TXT.
 
 2. Entra a la configuración global e instala el banner de acceso autorizado.
 
-3. Agrega las dos rutas de retorno por 209.165.200.225. La primera cubre 5.36.64.0/21 y la
-   segunda 5.36.72.0/22. Juntas reúnen los destinos empresariales configurados en los equipos
-   del laboratorio.
+3. Agrega las dos rutas de retorno por 5.36.200.225. La primera cubre 5.36.64.0/21 y la segunda
+   5.36.72.0/22. Juntas reúnen los destinos empresariales configurados en los equipos del
+   laboratorio.
 
 4. Sal a EXEC privilegiado y guarda con write memory.
 
 Comprobación en el laboratorio
 
 - show ip interface brief — La interfaz hacia R3-DHCP debe aparecer up/up.
-- ping 209.165.200.225 — Comprueba la conectividad con el siguiente salto.
-- show ip route static — Busca los dos prefijos por 209.165.200.225.
+- ping 5.36.200.225 — Comprueba la conectividad con el siguiente salto hacia R3-DHCP.
+- show ip route static — Busca los dos prefijos de retorno por 5.36.200.225.

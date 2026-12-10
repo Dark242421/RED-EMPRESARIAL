@@ -133,7 +133,7 @@ El servidor puede asignar 5.36.74.2–5.36.74.126 a Empleados, 5.36.75.2–5.36.
 | [62](../../MAIN/R3-DHCP.txt#L62) | `ip route 5.36.75.32 255.255.255.224 5.36.75.102` | Agrega una ruta estática al segmento Académicos (`5.36.75.32/27`) vía `5.36.75.102` (R1). |
 | [63](../../MAIN/R3-DHCP.txt#L63) | `ip route 5.36.75.112 255.255.255.248 5.36.75.106` | Agrega una ruta estática al segmento Administración académica (`5.36.75.112/29`) vía `5.36.75.106` (R2). |
 | [64](../../MAIN/R3-DHCP.txt#L64) | `ip route 5.36.75.112 255.255.255.248 5.36.75.102` | Agrega una ruta estática al segmento Administración académica (`5.36.75.112/29`) vía `5.36.75.102` (R1). |
-| [65](../../MAIN/R3-DHCP.txt#L65) | `ip route 0.0.0.0 0.0.0.0 209.165.200.226` | Instala la ruta por defecto IPv4 (`0.0.0.0/0`) vía `209.165.200.226` (el lado ISP del enlace WAN). Se utiliza cuando no hay una ruta más específica y el siguiente salto es resoluble. |
+| [65](../../MAIN/R3-DHCP.txt#L65) | `ip route 0.0.0.0 0.0.0.0 5.36.200.226` | Instala la ruta por defecto IPv4 (`0.0.0.0/0`) vía `5.36.200.226` (ISP en el enlace WAN). Se utiliza cuando no hay una ruta más específica y el siguiente salto es resoluble. |
 
 ## Guardado
 

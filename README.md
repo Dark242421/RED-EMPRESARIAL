@@ -24,7 +24,7 @@ El diagrama muestra las relaciones entre segmentos deducidas de los TXT. Las eti
 
 ```mermaid
 flowchart TD
-    ISP[ISP] ---|Salida y retorno| R3[R3-DHCP]
+    ISP[ISP] ---|Enlace WAN| R3[R3-DHCP]
     R3 ---|5.36.75.100/30| R1[R1]
     R3 ---|5.36.75.104/30| R2[R2]
     R3 ---|5.36.75.96/30| SMC1[SMC1]
@@ -37,6 +37,13 @@ flowchart TD
     class ISP,R3,R1,R2,SMC1 routing;
     class ACADEMICO,SW3,SW4 access;
 ```
+
+### Enlace con el ISP
+
+| Equipo que configura la ruta | Siguiente salto | Uso |
+| --- | --- | --- |
+| ISP | `5.36.200.225` (lado de R3-DHCP) | Rutas de retorno a `5.36.64.0/21` y `5.36.72.0/22` |
+| R3-DHCP | `5.36.200.226` (lado del ISP) | Ruta por defecto hacia el ISP |
 
 ### VLAN y direccionamiento
 
@@ -57,4 +64,4 @@ flowchart TD
 1. Comprueba que el modelo del equipo y su cableado coinciden con las interfaces del TXT. Carga los pasos por bloques desde la consola IOS y revisa el resultado de cada bloque.
 2. Completa `CLAVE_LOCAL_ADMIN` y `CLAVE_LOCAL_20260536` en una copia local de [SMC1.txt](MAIN/SMC1.txt) con las claves que se usarán en el laboratorio.
 3. Revisa el estado de las interfaces, las VLAN y los enlaces antes de probar DHCP y el enrutamiento. Cada procedimiento incluye los comandos de comprobación y el resultado esperado.
-4. Comprueba el enlace al ISP con `show ip interface brief` y `show ip route`. Los TXT muestran los siguientes saltos `209.165.200.225` y `209.165.200.226`. La configuración de las interfaces de ese enlace debe estar aplicada en la topología del laboratorio.
+4. Comprueba el enlace WAN con `show ip interface brief` y el siguiente salto de cada equipo con `show ip route`. Las IP y las máscaras de las interfaces WAN se configuran en la topología del laboratorio.
