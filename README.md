@@ -35,7 +35,7 @@ El diagrama muestra las relaciones entre segmentos deducidas de los TXT. Las eti
 ```mermaid
 flowchart TD
     INTERNET[Servidor externo simulado] ---|8.8.8.0/24| ISP[ISP]
-    ISP ---|5.36.200.224/29| R3[R3-DHCP]
+    ISP ---|209.165.200.224/29| R3[R3-DHCP]
     R3 ---|5.36.75.100/30| R1[R1]
     R3 ---|5.36.75.104/30| R2[R2]
     R3 ---|5.36.75.96/30| SMC1[SMC1]
@@ -56,8 +56,8 @@ flowchart TD
 
 | Equipo | Interfaz WAN | Dirección | Siguiente salto |
 | --- | --- | --- | --- |
-| ISP | `GigabitEthernet0/0/0` | `5.36.200.226/29` | `5.36.200.225` para las rutas de retorno a `5.36.64.0/21` y `5.36.72.0/22` |
-| R3-DHCP | `GigabitEthernet0/3/0` | `5.36.200.225/29` | `5.36.200.226` para la ruta por defecto |
+| ISP | `GigabitEthernet0/0/0` | `209.165.200.226/29` | `209.165.200.225` para las rutas de retorno a `5.36.64.0/21` y `5.36.72.0/22` |
+| R3-DHCP | `GigabitEthernet0/3/0` | `209.165.200.225/29` | `209.165.200.226` para la ruta por defecto |
 
 En el laboratorio, el puerto `GigabitEthernet0/0` del ISP usa `8.8.8.1/24` y actúa como puerta de enlace del servidor externo simulado `8.8.8.8/24`.
 

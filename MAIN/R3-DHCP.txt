@@ -15,7 +15,7 @@ ip address 5.36.75.97 255.255.255.252
 no shutdown
 exit
 interface GigabitEthernet0/3/0
-ip address 5.36.200.225 255.255.255.248
+ip address 209.165.200.225 255.255.255.248
 no shutdown
 exit
 ip dhcp excluded-address 5.36.74.1
@@ -66,6 +66,6 @@ ip route 5.36.75.32 255.255.255.224 5.36.75.106
 ip route 5.36.75.32 255.255.255.224 5.36.75.102
 ip route 5.36.75.112 255.255.255.248 5.36.75.106
 ip route 5.36.75.112 255.255.255.248 5.36.75.102
-ip route 0.0.0.0 0.0.0.0 5.36.200.226
+ip route 0.0.0.0 0.0.0.0 209.165.200.226
 end
 write memory

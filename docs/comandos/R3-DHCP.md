@@ -6,7 +6,7 @@ Servidor DHCP de seis redes y router de tránsito entre R1, R2, SMC1 e ISP.
 
 Las filas siguen el orden del TXT. El número de línea lleva al comando correspondiente en el archivo.
 
-El enlace WAN de R3-DHCP usa `5.36.200.225/29` en `GigabitEthernet0/3/0` y apunta la ruta por defecto a `5.36.200.226` en el ISP.
+El enlace WAN de R3-DHCP usa `209.165.200.225/29` en `GigabitEthernet0/3/0` y apunta la ruta por defecto a `209.165.200.226` en el ISP.
 
 Las rutas académicas duplicadas tienen igual distancia administrativa y pueden coexistir si IOS resuelve ambos siguientes saltos. La elección HSRP actúa en la puerta de enlace de cada VLAN.
 
@@ -53,7 +53,7 @@ El servidor puede asignar 5.36.74.2–5.36.74.126 a Empleados, 5.36.75.2–5.36.
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
 | [17](../../MAIN/R3-DHCP.txt#L17) | `interface GigabitEthernet0/3/0` | Abre el modo de configuración del puerto físico `GigabitEthernet0/3/0`. Los comandos siguientes actúan sobre ese puerto hasta salir del submodo. |
-| [18](../../MAIN/R3-DHCP.txt#L18) | `ip address 5.36.200.225 255.255.255.248` | Asigna `5.36.200.225/29` como extremo WAN de R3-DHCP hacia el ISP. La máscara `255.255.255.248` define la parte de red y de host. |
+| [18](../../MAIN/R3-DHCP.txt#L18) | `ip address 209.165.200.225 255.255.255.248` | Asigna `209.165.200.225/29` como extremo WAN de R3-DHCP hacia el ISP. La máscara `255.255.255.248` define la parte de red y de host. |
 | [19](../../MAIN/R3-DHCP.txt#L19) | `no shutdown` | Habilita administrativamente la interfaz. El estado operativo también depende del enlace y, en una SVI, del estado de su VLAN. |
 | [20](../../MAIN/R3-DHCP.txt#L20) | `exit` | Cierra el bloque `GigabitEthernet0/3/0` y vuelve al modo de configuración global. |
 
@@ -144,7 +144,7 @@ El servidor puede asignar 5.36.74.2–5.36.74.126 a Empleados, 5.36.75.2–5.36.
 | [66](../../MAIN/R3-DHCP.txt#L66) | `ip route 5.36.75.32 255.255.255.224 5.36.75.102` | Agrega una ruta estática al segmento Académicos (`5.36.75.32/27`) vía `5.36.75.102` (R1). |
 | [67](../../MAIN/R3-DHCP.txt#L67) | `ip route 5.36.75.112 255.255.255.248 5.36.75.106` | Agrega una ruta estática al segmento Administración académica (`5.36.75.112/29`) vía `5.36.75.106` (R2). |
 | [68](../../MAIN/R3-DHCP.txt#L68) | `ip route 5.36.75.112 255.255.255.248 5.36.75.102` | Agrega una ruta estática al segmento Administración académica (`5.36.75.112/29`) vía `5.36.75.102` (R1). |
-| [69](../../MAIN/R3-DHCP.txt#L69) | `ip route 0.0.0.0 0.0.0.0 5.36.200.226` | Instala la ruta por defecto IPv4 (`0.0.0.0/0`) vía `5.36.200.226` (ISP en el enlace WAN). Se utiliza cuando no hay una ruta más específica y el siguiente salto es resoluble. |
+| [69](../../MAIN/R3-DHCP.txt#L69) | `ip route 0.0.0.0 0.0.0.0 209.165.200.226` | Instala la ruta por defecto IPv4 (`0.0.0.0/0`) vía `209.165.200.226` (ISP en el enlace WAN). Se utiliza cuando no hay una ruta más específica y el siguiente salto es resoluble. |
 
 ## Guardado
 

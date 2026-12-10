@@ -3,14 +3,14 @@ configure terminal
 hostname ISP
 banner motd #ADVERTENCIA: Acceso solo autorizado. Luis Daniel Medrano Duran - 20260536#
 interface GigabitEthernet0/0/0
-ip address 5.36.200.226 255.255.255.248
+ip address 209.165.200.226 255.255.255.248
 no shutdown
 exit
 interface GigabitEthernet0/0
 ip address 8.8.8.1 255.255.255.0
 no shutdown
 exit
-ip route 5.36.64.0 255.255.248.0 5.36.200.225
-ip route 5.36.72.0 255.255.252.0 5.36.200.225
+ip route 5.36.64.0 255.255.248.0 209.165.200.225
+ip route 5.36.72.0 255.255.252.0 209.165.200.225
 end
 write memory

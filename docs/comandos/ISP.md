@@ -6,7 +6,7 @@ Router de borde entre R3-DHCP y la red del servidor externo simulado.
 
 Las filas siguen el orden del TXT. El número de línea lleva al comando correspondiente en el archivo.
 
-La WAN es `5.36.200.224/29`. El ISP usa `5.36.200.226` y tiene dos rutas de retorno por `5.36.200.225`, que corresponde a R3-DHCP. La interfaz `GigabitEthernet0/0` conecta la red `8.8.8.0/24` del servidor externo simulado.
+La WAN es `209.165.200.224/29`. El ISP usa `209.165.200.226` y tiene dos rutas de retorno por `209.165.200.225`, que corresponde a R3-DHCP. La interfaz `GigabitEthernet0/0` conecta la red `8.8.8.0/24` del servidor externo simulado.
 
 ## Acceso e identificación
 
@@ -22,7 +22,7 @@ La WAN es `5.36.200.224/29`. El ISP usa `5.36.200.226` y tiene dos rutas de reto
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
 | [5](../../MAIN/ISP.txt#L5) | `interface GigabitEthernet0/0/0` | Abre el modo de configuración del puerto físico `GigabitEthernet0/0/0`. Los comandos siguientes actúan sobre ese puerto hasta salir del submodo. |
-| [6](../../MAIN/ISP.txt#L6) | `ip address 5.36.200.226 255.255.255.248` | Asigna `5.36.200.226/29` como extremo WAN del ISP hacia R3-DHCP. La máscara `255.255.255.248` define la parte de red y de host. |
+| [6](../../MAIN/ISP.txt#L6) | `ip address 209.165.200.226 255.255.255.248` | Asigna `209.165.200.226/29` como extremo WAN del ISP hacia R3-DHCP. La máscara `255.255.255.248` define la parte de red y de host. |
 | [7](../../MAIN/ISP.txt#L7) | `no shutdown` | Habilita administrativamente la interfaz. El estado operativo también depende del enlace y, en una SVI, del estado de su VLAN. |
 | [8](../../MAIN/ISP.txt#L8) | `exit` | Cierra el bloque `GigabitEthernet0/0/0` y vuelve al modo de configuración global. |
 
@@ -39,8 +39,8 @@ La WAN es `5.36.200.224/29`. El ISP usa `5.36.200.226` y tiene dos rutas de reto
 
 | Línea | Comando IOS | Qué hace |
 | ---: | --- | --- |
-| [13](../../MAIN/ISP.txt#L13) | `ip route 5.36.64.0 255.255.248.0 5.36.200.225` | Configura la ruta estática de retorno para `5.36.64.0/21` (5.36.64.0–5.36.71.255) vía `5.36.200.225` (R3-DHCP en el enlace WAN). |
-| [14](../../MAIN/ISP.txt#L14) | `ip route 5.36.72.0 255.255.252.0 5.36.200.225` | Configura la ruta estática de retorno para `5.36.72.0/22` (5.36.72.0–5.36.75.255) vía `5.36.200.225` (R3-DHCP en el enlace WAN). |
+| [13](../../MAIN/ISP.txt#L13) | `ip route 5.36.64.0 255.255.248.0 209.165.200.225` | Configura la ruta estática de retorno para `5.36.64.0/21` (5.36.64.0–5.36.71.255) vía `209.165.200.225` (R3-DHCP en el enlace WAN). |
+| [14](../../MAIN/ISP.txt#L14) | `ip route 5.36.72.0 255.255.252.0 209.165.200.225` | Configura la ruta estática de retorno para `5.36.72.0/22` (5.36.72.0–5.36.75.255) vía `209.165.200.225` (R3-DHCP en el enlace WAN). |
 
 ## Guardado
 

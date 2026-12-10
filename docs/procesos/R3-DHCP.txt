@@ -10,7 +10,7 @@ Aplicación
 
 1. Configura el nombre y el banner. Habilita los enlaces /30 a R1 (GigabitEthernet0/0/0,
    5.36.75.101), R2 (GigabitEthernet0/1/0, 5.36.75.105) y SMC1 (GigabitEthernet0/2/0,
-   5.36.75.97). Habilita GigabitEthernet0/3/0 con 5.36.200.225/29 hacia el ISP.
+   5.36.75.97). Habilita GigabitEthernet0/3/0 con 209.165.200.225/29 hacia el ISP.
 
 2. Excluye las IP de las puertas de enlace, de las interfaces HSRP y de la gestión de SW3 y SW4
    según el TXT. En Wi-Fi se excluye también 5.36.72.2, reservada para la gestión del WLC.
@@ -22,7 +22,7 @@ Aplicación
 
 4. Configura las cinco rutas a redes internas vía SMC1 en 5.36.75.98. Las tres redes académicas
    tienen dos rutas estáticas de igual distancia administrativa, por R1 (5.36.75.102) y por R2
-   (5.36.75.106). Agrega la ruta por defecto vía 5.36.200.226 cuando el enlace al ISP permita
+   (5.36.75.106). Agrega la ruta por defecto vía 209.165.200.226 cuando el enlace al ISP permita
    alcanzar ese siguiente salto.
 
 5. Sal de la configuración global y guarda. Prueba DHCP desde un cliente de cada red y comprueba
@@ -36,6 +36,6 @@ Comprobación en el laboratorio
   puerta de enlace y el DNS en el cliente.
 - show ip route static — Revisa los siguientes saltos hacia SMC1, el segmento académico y el
   ISP.
-- ping 5.36.200.226 — Comprueba la conectividad con el ISP desde el enlace WAN.
+- ping 209.165.200.226 — Comprueba la conectividad con el ISP desde el enlace WAN.
 - ping 8.8.8.8 — Desde un cliente interno, prueba la ruta completa hacia el servidor externo
   simulado y de vuelta.

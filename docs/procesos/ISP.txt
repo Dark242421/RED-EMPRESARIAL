@@ -11,11 +11,11 @@ Aplicación
 1. Entra a la configuración global, asigna el nombre ISP e instala el banner de acceso
    autorizado.
 
-2. Habilita GigabitEthernet0/0/0 con 5.36.200.226/29 hacia R3-DHCP. Habilita GigabitEthernet0/0
+2. Habilita GigabitEthernet0/0/0 con 209.165.200.226/29 hacia R3-DHCP. Habilita GigabitEthernet0/0
    con 8.8.8.1/24 hacia el servidor externo simulado. En ese servidor configura 8.8.8.8/24 y
    puerta de enlace 8.8.8.1.
 
-3. Agrega las dos rutas de retorno por 5.36.200.225. La primera cubre 5.36.64.0/21 y la segunda
+3. Agrega las dos rutas de retorno por 209.165.200.225. La primera cubre 5.36.64.0/21 y la segunda
    5.36.72.0/22. Juntas reúnen los destinos empresariales configurados en los equipos del
    laboratorio.
 
@@ -24,6 +24,6 @@ Aplicación
 Comprobación en el laboratorio
 
 - show ip interface brief — Comprueba que ambas interfaces aparezcan up/up.
-- ping 5.36.200.225 — Comprueba la conectividad con el siguiente salto hacia R3-DHCP.
+- ping 209.165.200.225 — Comprueba la conectividad con el siguiente salto hacia R3-DHCP.
 - ping 8.8.8.8 — Comprueba la conectividad con el servidor externo de la simulación.
-- show ip route static — Busca los dos prefijos de retorno por 5.36.200.225.
+- show ip route static — Busca los dos prefijos de retorno por 209.165.200.225.
