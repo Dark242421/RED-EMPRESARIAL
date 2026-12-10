@@ -21,8 +21,8 @@ vlan 7
 name Nativa
 exit
 ip domain-name itla.local
-username Admin secret Cisco123
-username 20260536 secret Cisco123
+username Admin secret CLAVE_LOCAL_ADMIN
+username 20260536 secret CLAVE_LOCAL_20260536
 crypto key generate rsa general-keys modulus 1024
 ip ssh version 2
 line vty 0 4

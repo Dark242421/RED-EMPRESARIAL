@@ -1,0 +1,40 @@
+R3-DHCP | Procedimiento de configuración
+========================================
+
+Servidor DHCP de seis redes y router de tránsito entre R1, R2, SMC1 e ISP.
+
+Configuración IOS  MAIN/R3-DHCP.txt
+Comandos explicados  docs/comandos/R3-DHCP.md
+
+Aplicación
+
+1. Configura el nombre y el banner. Habilita los enlaces /30 a R1 (GigabitEthernet0/0/0,
+   5.36.75.101), R2 (GigabitEthernet0/1/0, 5.36.75.105) y SMC1 (GigabitEthernet0/2/0,
+   5.36.75.97).
+
+2. Excluye las IP de las puertas de enlace, de las interfaces HSRP y de la gestión de SW3 y SW4
+   según el TXT. En Wi-Fi se excluye también 5.36.72.2. Configura las exclusiones antes de
+   probar asignaciones.
+
+3. Crea los pools Empleados, Finanzas, TI, WIFI, DOCENTES y Academicos. En cada pool indica la
+   red, la puerta de enlace y el DNS 5.36.74.131. El relay de cada segmento indica al servidor
+   de qué red proviene la solicitud.
+
+4. Configura las cinco rutas a redes internas vía SMC1 en 5.36.75.98. Las tres redes académicas
+   tienen dos rutas estáticas de igual distancia administrativa, por R1 (5.36.75.102) y por R2
+   (5.36.75.106). Agrega la ruta por defecto vía 209.165.200.226 cuando el enlace al ISP permita
+   alcanzar ese siguiente salto.
+
+5. Sal de la configuración global y guarda. Prueba DHCP desde un cliente de cada red y comprueba
+   la resolución DNS.
+
+Comprobación en el laboratorio
+
+- show ip dhcp pool — Confirma que se cargaron los seis ámbitos y que tienen direcciones
+  disponibles.
+- show ip dhcp binding — Comprueba que cada cliente recibe una IP de su propia red y revisa la
+  puerta de enlace y el DNS en el cliente.
+- show ip route static — Revisa los siguientes saltos hacia SMC1, el segmento académico y el
+  ISP.
+- ping 209.165.200.226 — Comprueba la conectividad con el ISP. La interfaz de ese enlace se
+  configura fuera del TXT.

@@ -1,0 +1,32 @@
+R2 | Procedimiento de configuración
+===================================
+
+Router preferido para las puertas de enlace virtuales del segmento académico.
+
+Configuración IOS  MAIN/R2.txt
+Comandos explicados  docs/comandos/R2.md
+
+Aplicación
+
+1. Asigna el nombre R2 y el banner. Configura GigabitEthernet0/1/0 con 5.36.75.106/30 y
+   habilítala para alcanzar a R3-DHCP en 5.36.75.105.
+
+2. Activa GigabitEthernet0/1. Configura .300 con 5.36.64.3/21 y el grupo 30 con IP virtual
+   5.36.64.1. Configura .500 con 5.36.75.35/27 y el grupo 50 con IP virtual 5.36.75.33. Apunta
+   el relay de las VLAN 300 y 500 a 5.36.75.105.
+
+3. Configura .999 como VLAN nativa 999, con 5.36.75.115/29 y la IP virtual 5.36.75.113 en el
+   grupo 99. Configura la prioridad 110 y preempt en los tres grupos para que R2 recupere el rol
+   activo tras volver a participar en HSRP.
+
+4. Agrega la ruta por defecto vía 5.36.75.105 y guarda con write memory.
+
+Comprobación en el laboratorio
+
+- ping 5.36.75.105 — Comprueba el enlace directo hacia R3-DHCP.
+- show standby brief — Espera R2 en Active para los grupos 30, 50 y 99 con ambas conexiones
+  disponibles.
+- show ip route static — Comprueba la ruta por defecto vía 5.36.75.105.
+- En el laboratorio, interrumpe y restablece el enlace de la VLAN de prueba hacia R2. Comprueba
+  que R1 toma el grupo y que R2 lo recupera al volver. La configuración de HSRP carece de
+  seguimiento del enlace de tránsito hacia R3-DHCP.

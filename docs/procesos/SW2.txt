@@ -1,0 +1,31 @@
+SW2 | Procedimiento de configuración
+====================================
+
+Switch de acceso académico y raíz prevista de Spanning Tree para las VLAN 300, 500 y 999.
+
+Configuración IOS  MAIN/SW2.txt
+Comandos explicados  docs/comandos/SW2.md
+
+Aplicación
+
+1. Configura el nombre y el banner. Crea las VLAN 300, 500 y 999. Activa DHCP snooping y DAI,
+   deshabilita la inserción de Option 82 y configura root primary para las tres VLAN.
+
+2. Asigna Fa0/6 y Fa0/20 a la VLAN 300, y Fa0/9 y Fa0/17 a la VLAN 500. Aplica Port Security con
+   máximo de dos MAC, acción shutdown, PortFast y BPDU Guard en los cuatro puertos.
+
+3. Configura Gi0/1 como troncal y une Fa0/23 y Fa0/24 en Port-channel1 con LACP. Usa la VLAN 999
+   como nativa y permite 300, 500 y 999. Aplica la confianza DHCP y ARP en los puertos del TXT.
+
+4. Configura Vlan999 con 5.36.75.117/29 y la puerta de enlace de gestión 5.36.75.113. Revisa el
+   cableado, apaga los puertos marcados como no utilizados y guarda.
+
+Comprobación en el laboratorio
+
+- show spanning-tree vlan 300 — Comprueba si SW2 resulta elegido raíz. Repite para las VLAN 500
+  y 999.
+- show etherchannel summary y show interfaces trunk — Comprueba Po1, la VLAN nativa y las VLAN
+  permitidas.
+- show ip dhcp snooping y show ip arp inspection — Revisa las VLAN protegidas y los puertos de
+  confianza.
+- ping 5.36.75.113 — Comprueba el acceso a la IP virtual de gestión desde SW2.

@@ -1,0 +1,42 @@
+SMC1 | Procedimiento de configuración
+=====================================
+
+Switch multicapa con enrutamiento entre las VLAN internas, relay DHCP y gestión por SSH.
+
+Configuración IOS  MAIN/SMC1.txt
+Comandos explicados  docs/comandos/SMC1.md
+
+Aplicación
+
+1. Asigna el nombre y el banner. Crea las VLAN 2 a 7 con los nombres del TXT. La VLAN 7 se usa
+   como nativa.
+
+2. Configura el dominio itla.local y las dos cuentas locales. Sustituye CLAVE_LOCAL_ADMIN y
+   CLAVE_LOCAL_20260536 en una copia local antes de ejecutar. Genera las claves RSA, selecciona
+   SSH versión 2 y limita las VTY 0 a 4 a SSH con autenticación local.
+
+3. Activa ip routing y convierte GigabitEthernet1/1/1 en puerto enrutado. Asigna 5.36.75.98/30
+   para el enlace a R3-DHCP. Habilita DHCP snooping en VLAN 2 a 6 y DAI en VLAN 3 a 6.
+
+4. Agrupa GigabitEthernet1/0/22 y 1/0/23 en Port-channel2 con LACP activo. Usa VLAN 7 nativa y
+   permite VLAN 2 a 7 en el canal. Configura GigabitEthernet1/0/24 como troncal con VLAN 7
+   nativa y VLAN 5 a 7 permitidas. Aplica la confianza DHCP y ARP en las interfaces indicadas en
+   el TXT.
+
+5. Configura las SVI Vlan2 a Vlan6 como puertas de enlace. En Vlan3 a Vlan6 envía las
+   solicitudes DHCP a 5.36.75.97. La VLAN 2 contiene la red de servidores y dispone de puerta de
+   enlace sin relay en este archivo.
+
+6. Agrega la ruta por defecto a 5.36.75.97. Tras confirmar el cableado, desactiva los rangos
+   GigabitEthernet1/0/1–21 y GigabitEthernet1/1/2–4. Guarda la configuración.
+
+Comprobación en el laboratorio
+
+- show ip interface brief y show ip route — Revisa el puerto enrutado, las SVI y la ruta por
+  defecto.
+- show etherchannel summary y show interfaces trunk — Confirma Po2, la VLAN nativa y las listas
+  permitidas.
+- show ip dhcp snooping y show ip arp inspection — Revisa VLAN y puertos de confianza antes de
+  probar clientes.
+- show ip ssh — Comprueba la versión de SSH e inicia una sesión desde un equipo autorizado del
+  laboratorio.

@@ -1,0 +1,31 @@
+SW1 | Procedimiento de configuración
+====================================
+
+Switch de acceso académico con gestión en la VLAN 999 y un canal LACP hacia SW2.
+
+Configuración IOS  MAIN/SW1.txt
+Comandos explicados  docs/comandos/SW1.md
+
+Aplicación
+
+1. Configura el nombre y el banner. Crea las VLAN 300, 500 y 999. Configura DHCP snooping y DAI
+   en las tres VLAN y desactiva la inserción de Option 82.
+
+2. Asigna Fa0/6 y Fa0/20 a la VLAN 300, y Fa0/9 y Fa0/17 a la VLAN 500. En esos puertos aplica
+   Port Security con máximo de dos MAC, acción shutdown, PortFast y BPDU Guard.
+
+3. Configura Gi0/1 como troncal de las VLAN 300, 500 y 999, con 999 como nativa. Agrupa Fa0/23 y
+   Fa0/24 en Port-channel1 con LACP activo y aplica la misma configuración de VLAN del troncal.
+   Respeta las interfaces de confianza DHCP y ARP que indica el TXT.
+
+4. Asigna 5.36.75.116/29 a Vlan999 y usa 5.36.75.113 como puerta de enlace de gestión. Apaga los
+   puertos marcados como no utilizados tras revisar el cableado y guarda.
+
+Comprobación en el laboratorio
+
+- show vlan brief y show interfaces trunk — Comprueba la asignación de puertos, las VLAN
+  permitidas y la nativa 999.
+- show etherchannel summary — Confirma que Fa0/23 y Fa0/24 formen parte de Po1.
+- show port-security interface FastEthernet0/6 — Revisa el límite y el modo de infracción de un
+  puerto de acceso.
+- ping 5.36.75.113 — Comprueba el acceso a la IP virtual de gestión desde SW1.

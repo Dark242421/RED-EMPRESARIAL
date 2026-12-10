@@ -1,0 +1,29 @@
+SW3 | Procedimiento de configuración
+====================================
+
+Switch de acceso de las VLAN internas conectado a SMC1 por Port-channel2.
+
+Configuración IOS  MAIN/SW3.txt
+Comandos explicados  docs/comandos/SW3.md
+
+Aplicación
+
+1. Asigna el nombre y el banner. Crea las VLAN 2 a 7 con los nombres del TXT.
+
+2. Asigna Fa0/1–3 a Servidores (2), Fa0/4–8 a Empleados (3), Fa0/9–11 a Finanzas (4), Fa0/12–13
+   a TI (5) y Fa0/14–18 a Wi-Fi (6). En cada rango aplica Port Security, el máximo de dos MAC,
+   acción shutdown, PortFast y BPDU Guard.
+
+3. Agrupa Gi0/1 y Gi0/2 en Port-channel2 mediante LACP activo. Configura los enlaces y el canal
+   como troncales de las VLAN 2 a 7, con VLAN 7 nativa.
+
+4. Asigna 5.36.75.93/27 a Vlan5 con puerta de enlace de gestión 5.36.75.65. Tras comprobar los
+   puertos en uso, apaga Fa0/19–24 y guarda.
+
+Comprobación en el laboratorio
+
+- show vlan brief — Contrasta los rangos de acceso con las VLAN de cada área.
+- show etherchannel summary y show interfaces trunk — Comprueba Po2 y la VLAN nativa 7.
+- show port-security interface FastEthernet0/1 — Revisa el límite de MAC y el modo de
+  infracción.
+- ping 5.36.75.65 — Comprueba la conectividad de gestión hacia SMC1.

@@ -1,0 +1,30 @@
+R1 | Procedimiento de configuración
+===================================
+
+Router de respaldo para los grupos HSRP 30, 50 y 99 del segmento académico.
+
+Configuración IOS  MAIN/R1.txt
+Comandos explicados  docs/comandos/R1.md
+
+Aplicación
+
+1. Asigna el nombre R1 y el banner. Configura GigabitEthernet0/0/0 con 5.36.75.102/30 y
+   habilítala para alcanzar a R3-DHCP en 5.36.75.101.
+
+2. Activa GigabitEthernet0/0. En .300 configura la VLAN 300, la IP 5.36.64.2/21 y el grupo 30
+   con la IP virtual 5.36.64.1. En .500 configura la VLAN 500, la IP 5.36.75.34/27 y el grupo 50
+   con la IP virtual 5.36.75.33. Apunta el relay de ambas a 5.36.75.101.
+
+3. Configura .999 para la VLAN nativa 999, con 5.36.75.114/29 y la IP virtual 5.36.75.113 en el
+   grupo 99. Comprueba que el extremo del switch también use la VLAN 999 como nativa.
+
+4. Agrega la ruta por defecto vía 5.36.75.101. Guarda la configuración. Con R2 disponible, la
+   prioridad predeterminada de R1 (100) lo deja como respaldo de los tres grupos.
+
+Comprobación en el laboratorio
+
+- show ip interface brief — Verifica la interfaz de tránsito, la interfaz troncal y sus tres
+  subinterfaces.
+- ping 5.36.75.101 — Comprueba el enlace directo hacia R3-DHCP.
+- show standby brief — Busca los grupos 30, 50 y 99 en Standby cuando R2 esté activo.
+- show ip route static — Comprueba la ruta por defecto hacia 5.36.75.101.
