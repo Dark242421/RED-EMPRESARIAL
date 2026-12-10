@@ -1,4 +1,4 @@
-# Red empresarial
+# Proyecto Final FE
 
 Configuración Cisco IOS de una red segmentada por VLAN. Los routers R1 y R2 comparten las puertas de enlace del segmento académico con HSRP. SMC1 enruta las VLAN internas y R3-DHCP centraliza la entrega de direcciones IP.
 
